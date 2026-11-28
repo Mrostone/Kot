@@ -2,14 +2,14 @@ int main()
 {
     if(1 < 0)
     {
-        print("There is an error on 1 < 0");
+        print("There is an error on 1 < 0\n");
         return 8;
     }
     elif (0 < 1)
     {
-        print("Yes 0 < 1");
+        print("Yes 0 < 1\n");
         return 0;
     }
-    print("There is an error on 0 < 1");
+    print("There is an error on 0 < 1\n");
     return 8;
 }

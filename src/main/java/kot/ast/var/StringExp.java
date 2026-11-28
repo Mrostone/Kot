@@ -26,7 +26,7 @@ public class StringExp extends Exp{
         this.nameAssembly = name;
         asm.nbString++;
         value = value.replaceAll("\n", "\\\\n");
-        String var = String.format("%s: .ascii \"%s\"\n\t.equ len, . - %s\n", name, value, name);
+        String var = String.format("%s: .asciz \"%s\"\n\t.equ len, . - %s\n", name, value, name);
         asm.stringMap.put(this, var);
         return asm;
     }

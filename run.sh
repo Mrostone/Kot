@@ -44,7 +44,7 @@ else
     result=$?
 fi
 
-gcc -nostdlib -no-pie exec.S src/main/resources/exit.S src/main/resources/if.S src/main/resources/print.S src/main/resources/print_char.o -o a.out -g
+gcc -nostdlib -no-pie exec.S src/main/resources/exit.S src/main/resources/if.S src/main/resources/return.S src/main/resources/print.S src/main/resources/print_char.o -o a.out -g
 
 t2=$(date +%s%N)
 diff_ms=$(( (t2 - t1) / 1000000 ))

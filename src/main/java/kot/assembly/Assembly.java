@@ -21,6 +21,7 @@ public class Assembly {
     public int nbString;
     public int nbIf;
     public String lastExp;
+    public boolean isIf;
 
     public Assembly(Ast ast, String file) {
         this.ast = ast;
@@ -32,6 +33,7 @@ public class Assembly {
         this.nbString = 0;
         this.nbIf = 0;
         this.lastExp = null;
+        this.isIf = false;
     }
 
     public void convert() {
@@ -50,9 +52,13 @@ public class Assembly {
         {
             out = out.concat(".globl " + exp.nameAssembly + "\n");
         }
-        if(!varMap.isEmpty())
+        if(!varMap.isEmpty() || isIf)
         {
             out = out.concat("\n.section .data\n\n");
+        }
+        if(isIf)
+        {
+            out = out.concat("return_val:\n\t.byte 0\n");
         }
         for (VarDec varDec : varMap.keySet())
         {

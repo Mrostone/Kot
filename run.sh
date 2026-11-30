@@ -51,7 +51,7 @@ res=$?
 t2=$(date +%s%N)
 diff_ms=$(( (t2 - t1) / 1000000 ))
 duration=$(printf "%d.%03d s" $((diff_ms / 1000)) $((diff_ms % 1000)))
-if [ $result -eq 0 && $res -eq 0]; then
+if [ $result -eq 0 ] && [ $res -eq 0 ]; then
     color $GRN"$1$WHI -- $duration"
     SUCCES=$((SUCCES+1))
 else

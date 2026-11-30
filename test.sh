@@ -71,6 +71,7 @@ test_file()
         gcc -nostdlib -no-pie exec.S ${HOME_PWD}/src/main/resources/exit.S ${HOME_PWD}/src/main/resources/if.S ${HOME_PWD}/src/main/resources/return.S ${HOME_PWD}/src/main/resources/print.S ${HOME_PWD}/src/main/resources/print_char.o -o a.out -g
         compile=$?
         if [ $compile -eq 0 ]; then
+            cat exec.S
             ./a.out >> /tmp/null
             res=$?
             if [ $res -eq 0 ]; then
@@ -82,10 +83,10 @@ test_file()
         else
             color $RED"$1$WHI -- ${YEL}gcc$WHI -- $duration"
         fi
-        rm -f exec.S a.out
     else
         	color $RED"$1$WHI -- ${YEL}compile : $result$WHI -- $duration"
     fi
+    rm -f exec.S a.out
 }
 
 color $PUR"COMPILING..."

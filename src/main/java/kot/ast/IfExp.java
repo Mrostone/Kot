@@ -162,7 +162,7 @@ public class IfExp extends Exp {
         asm.funcMap.put(this,out);
 
         String last =  "\tcall " + name + "\n";
-        last = last.concat("\tmov $return_val, %r8d\n");
+        last = last.concat("\tmov return_val(%rip), %r8b\n");
         last = last.concat("\tcmp $0, %r8\n");
         last = last.concat("\tjne my_return\n");
 

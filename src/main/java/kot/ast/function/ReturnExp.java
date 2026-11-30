@@ -40,6 +40,7 @@ public class ReturnExp extends Exp {
     public Assembly assemble(Assembly asm) {
         asm = exp.assemble(asm);
         String ret = String.format("\tmov %s, %%rax\n", asm.lastExp);
+        ret = ret.concat("\tmovb $1, return_val\n");
         asm.lastExp = ret;
         return asm;
     }

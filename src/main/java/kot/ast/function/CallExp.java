@@ -67,6 +67,12 @@ public class CallExp extends Exp {
             return asm;
         }
         else if (name.equals("exit")) {
+            String out = "";
+            Exp e = args.getFirst();
+            e.assemble(asm);
+            out = out.concat(String.format("\tmov $%s, %%rdi\n", e.nameAssembly));
+            out = out.concat("\tcall my_exit\n");
+            asm.lastExp = out;
             return asm;
         }
         else if (name.equals("strCmp")) {

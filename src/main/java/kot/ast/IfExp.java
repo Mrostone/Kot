@@ -111,8 +111,6 @@ public class IfExp extends Exp {
 
     @Override
     public Assembly assemble(Assembly asm) {
-        asm.isIf = true;
-
         String name = "if_" + asm.nbIf;
         this.nameAssembly = name;
         asm.nbIf++;

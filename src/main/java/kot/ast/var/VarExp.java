@@ -2,6 +2,7 @@ package kot.ast.var;
 
 import kot.ast.Exp;
 import kot.ast.type.IntType;
+import kot.ast.type.StringType;
 import kot.ast.type.Type;
 import kot.binder.Binder;
 import kot.utils.ErrorHandler;
@@ -50,6 +51,10 @@ public class VarExp extends Exp {
         {
             String ret = String.format("%s(%%rip)", name);
             asm.lastExp = ret;
+        }
+        if(this.type == StringType.getInstance())
+        {
+            this.nameAssembly = var.nameAssembly;
         }
         return asm;
     }

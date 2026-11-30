@@ -1,1 +1,0 @@
-inttest=0;intbar(){inttest=1;returntest;}

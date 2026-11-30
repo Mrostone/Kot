@@ -32,6 +32,7 @@ stmt returns [Exp node]
     | i=if { $node = $i.node; }
     | f=for { $node = $f.node; }
     | w=while { $node = $w.node; }
+    | r=return { $node = $r.node; }
     ;
 
 
@@ -95,10 +96,13 @@ while returns [WhileExp node]
     : 'while' '(' o=exp ')' '{' b=seqExp '}' { $node = new WhileExp($o.node, $b.node, new Position($start.getLine(), $start.getCharPositionInLine())); }
     ;
 
+return returns [ReturnExp node]
+    : RETURN e=exp ';' { $node = new ReturnExp($e.node, new Position($start.getLine(), $start.getCharPositionInLine())); }
+    ;
+
 exp returns [Exp node]
     : v=varDec { $node = $v.node; }
     | 'break' { $node = new BreakExp(new Position($start.getLine(), $start.getCharPositionInLine())); }
-    | RETURN e=exp { $node = new ReturnExp($e.node, new Position($start.getLine(), $start.getCharPositionInLine())); }
     | left=exp op=('*' | '/') right=exp 
         { 
           Op o = $op.text.equals("*") ? Op.mul : Op.div;

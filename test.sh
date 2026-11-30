@@ -30,10 +30,6 @@ testParse()
 	result=$(cat "$1.txt" | sed '/^$/d;s/[[:blank:]]//g')
 	expect=$(cat $1 | sed '/^$/d;s/[[:blank:]]//g' | tr -d '\n')
 	if [ "$result" = "$expect" ]; then
-		if [ $DISPLAY_VALID -eq 0 ]; then
-			color $GRN"$1$WHI -- $duration"
-		fi
-        SUCCES=$((SUCCES+1))
 		rm -f "$1.txt"
         else
                 color $RED"$1$WHI --$YEL different parse$WHI -- $duration"
@@ -72,11 +68,24 @@ test_file()
 	duration=$(printf "%d.%03d s" $((diff_ms / 1000)) $((diff_ms % 1000)))
 	if [ $result -eq 0 ]; then
 		testParse $1
-        #color $GRN"$1$WHI -- $duration"
-		#SUCCES=$((SUCCES+1))
+        gcc -nostdlib -no-pie exec.S ${HOME_PWD}/src/main/resources/exit.S ${HOME_PWD}/src/main/resources/if.S ${HOME_PWD}/src/main/resources/return.S ${HOME_PWD}/src/main/resources/print.S ${HOME_PWD}/src/main/resources/print_char.o -o a.out -g
+        compile=$?
+        if [ $compile -eq 0 ]; then
+            ./a.out >> /tmp/null
+            res=$?
+            if [ $res -eq 0 ]; then
+                color $GRN"$1$WHI -- $duration"
+                SUCCES=$((SUCCES+1))
+            else
+                color $RED"$1$WHI -- ${YEL}return : $res$WHI -- $duration"
+            fi
         else
-        	color $RED"$1$WHI -- $YEL$result$WHI -- $duration"
+            color $RED"$1$WHI -- ${YEL}gcc$WHI -- $duration"
         fi
+        rm -f exec.S a.out
+    else
+        	color $RED"$1$WHI -- ${YEL}compile : $result$WHI -- $duration"
+    fi
 }
 
 color $PUR"COMPILING..."

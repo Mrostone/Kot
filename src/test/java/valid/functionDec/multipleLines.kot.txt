@@ -1,0 +1,1 @@
+intfoo(inta){print("Hello");intb=a+10;returnb;}

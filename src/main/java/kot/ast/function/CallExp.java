@@ -70,7 +70,7 @@ public class CallExp extends Exp {
             String out = "";
             Exp e = args.getFirst();
             e.assemble(asm);
-            out = out.concat(String.format("\tmov $%s, %%rdi\n", e.nameAssembly));
+            out = out.concat(String.format("\tmov %s, %%rdi\n", asm.lastExp));
             out = out.concat("\tcall my_exit\n");
             asm.lastExp = out;
             return asm;

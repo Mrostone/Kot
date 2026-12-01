@@ -118,10 +118,18 @@ public class SeqExp extends Exp {
 
     @Override
     public Assembly assemble(Assembly asm) {
-        String func = "seq_" + asm.nbFunc;
-        this.nameAssembly = func;
+        String func = "";
+        if (this.nameAssembly.equals(""))
+        {
+            func = "seq_" + asm.nbFunc;
+            this.nameAssembly = func;
+            asm.nbFunc++;
+        }
+        else
+        {
+            func = this.nameAssembly;
+        }
         func = func.concat(":\n");
-        asm.nbFunc++;
         for (Exp exp : list)
         {
             asm = exp.assemble(asm);

@@ -2,6 +2,8 @@ package kot.ast.function;
 
 import kot.assembly.Assembly;
 import kot.ast.*;
+import kot.ast.var.IntExp;
+import kot.ast.var.VarDec;
 import kot.binder.Binder;
 import kot.utils.ErrorHandler;
 import kot.utils.Position;
@@ -79,6 +81,8 @@ public class CallExp extends Exp {
             return asm;
         }
         else if (name.equals("toString")) {
+            Exp e = args.getFirst();
+            e.assemble(asm);
             return asm;
         }
         else {

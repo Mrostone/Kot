@@ -50,6 +50,10 @@ public class ReturnExp extends Exp {
             ret = ret.concat(asm.lastExp);
             ret = ret.concat("\tmov %r12, %rax\n");
         }
+        else if (exp instanceof CallExp)
+        {
+            ret = ret.concat(asm.lastExp);
+        }
         ret = ret.concat("\tmovb $1, return_val\n");
         asm.lastExp = ret;
         return asm;

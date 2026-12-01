@@ -7,8 +7,7 @@ import kot.ast.type.VoidType;
 import kot.ast.var.IntExp;
 import kot.ast.var.VarDec;
 import kot.binder.Binder;
-import kot.utils.ErrorHandler;
-import kot.utils.Position;
+import kot.utils.*;
 import kot.assembly.*;
 import kot.ast.*;
 
@@ -92,8 +91,18 @@ public class FunctionDec extends Exp{
             SeqExp seqBody = (SeqExp) body;
             asm.main = seqBody;
         }
+        else
+        {
+            int arg = 0;
+            for (VarDec varDec : list)
+            {
+                varDec.nameAssembly = Regs.getReg(arg);
+                arg++;
+            }
+        }
         if(body != null)
         {
+            body.nameAssembly = this.name;
             asm = body.assemble(asm);
         }
         return asm;

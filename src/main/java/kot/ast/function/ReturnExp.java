@@ -2,6 +2,7 @@ package kot.ast.function;
 
 import kot.assembly.Assembly;
 import kot.ast.Exp;
+import kot.ast.OpExp;
 import kot.ast.type.IntType;
 import kot.ast.var.IntExp;
 import kot.binder.Binder;
@@ -39,7 +40,16 @@ public class ReturnExp extends Exp {
     @Override
     public Assembly assemble(Assembly asm) {
         asm = exp.assemble(asm);
-        String ret = String.format("\tmov %s, %%rax\n", asm.lastExp);
+        String ret = "";
+        if(exp instanceof IntExp)
+        {
+            ret = String.format("\tmov %s, %%rax\n", asm.lastExp);
+        }
+        else if (exp instanceof OpExp)
+        {
+            ret = ret.concat(asm.lastExp);
+            ret = ret.concat("\tmov %r12, %rax\n");
+        }
         ret = ret.concat("\tmovb $1, return_val\n");
         asm.lastExp = ret;
         return asm;

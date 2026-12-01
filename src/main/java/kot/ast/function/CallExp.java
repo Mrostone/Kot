@@ -82,6 +82,7 @@ public class CallExp extends Exp {
             return asm;
         }
         else {
+            functionDec.assemble(asm);
             int arg = 0;
             String out = "";
             for (Exp e : args)

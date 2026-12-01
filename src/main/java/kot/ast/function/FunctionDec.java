@@ -17,6 +17,7 @@ public class FunctionDec extends Exp{
     public List<VarDec> list;
     public SeqExp body;
     public boolean isUsed;
+    public boolean isCompile;
 
     public FunctionDec(Type type, String name, List<VarDec> list, SeqExp body, Position pos){
         this.type = type;
@@ -25,6 +26,7 @@ public class FunctionDec extends Exp{
         this.body = body;
         this.pos = pos;
         this.isUsed = false;
+        this.isCompile = false;
     }
 
     @Override
@@ -80,6 +82,11 @@ public class FunctionDec extends Exp{
 
     @Override 
     public Assembly assemble(Assembly asm) {
+        if(this.isCompile)
+        {
+            return asm;
+        }
+        this.isCompile = true;
         if(name.equals("_main"))
         {
             SeqExp seqBody = (SeqExp) body;

@@ -2,14 +2,12 @@ package kot.ast.var;
 
 import kot.assembly.Assembly;
 import kot.ast.Exp;
-import kot.ast.OpExp;
 import kot.ast.type.IntType;
 import kot.ast.type.StringType;
 import kot.ast.type.Type;
 import kot.binder.Binder;
 import kot.utils.ErrorHandler;
 import kot.utils.Position;
-import kot.assembly.*;
 
 public class VarDec extends Exp{
     public String name;
@@ -59,23 +57,21 @@ public class VarDec extends Exp{
                 IntExp value = (IntExp) init;
                 var = String.format("%s:\n\t.quad %d\n", name, value.value);
             }
-            else if (init instanceof OpExp)
+            else
             {
-                OpExp value = (OpExp) init;
-                value.assemble(asm);
+                init.assemble(asm);
+                out = asm.requiredExp;
                 var = String.format("%s:\n\t.quad %d\n", name, 0);
-                out = asm.lastExp;
-                out = out.concat("\tmov %r12, " + name + "\n");
+                out = out.concat(String.format("\tmov %s, ", asm.accessExp) + name + "\n");
             }
             asm.varMap.put(this, var);
+            asm.accessExp = name;
         }
-        if (this.type == StringType.getInstance())
+        else if (this.type == StringType.getInstance())
         {
             init.assemble(asm);
-            this.nameAssembly = init.nameAssembly;
         }
-        asm.lastExp = out;
-        //Todo other types
+        asm.requiredExp = out;
         return asm;
     }
 }

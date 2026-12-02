@@ -1,6 +1,5 @@
 package kot.ast;
 
-import kot.ast.var.VarDec;
 import kot.binder.Binder;
 import kot.utils.Position;
 import kot.utils.ErrorHandler;

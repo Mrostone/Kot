@@ -2,8 +2,6 @@ package kot.ast.function;
 
 import kot.assembly.Assembly;
 import kot.ast.*;
-import kot.ast.var.IntExp;
-import kot.ast.var.VarDec;
 import kot.binder.Binder;
 import kot.utils.ErrorHandler;
 import kot.utils.Position;
@@ -63,18 +61,22 @@ public class CallExp extends Exp {
             String out = "";
             Exp e = args.getFirst();
             e.assemble(asm);
-            out = out.concat(String.format("\tmov $%s, %%rdi\n", e.nameAssembly));
+            out = out.concat(asm.requiredExp);
+            out = out.concat(String.format("\tmov %s, %%rdi\n", asm.accessExp));
             out = out.concat("\tcall print_string\n");
-            asm.lastExp = out;
+            asm.requiredExp = out;
+            asm.accessExp = "";
             return asm;
         }
         else if (name.equals("exit")) {
             String out = "";
             Exp e = args.getFirst();
             e.assemble(asm);
-            out = out.concat(String.format("\tmov %s, %%rdi\n", asm.lastExp));
+            out = out.concat(asm.requiredExp);
+            out = out.concat(String.format("\tmov %s, %%rdi\n", asm.accessExp));
             out = out.concat("\tcall my_exit\n");
-            asm.lastExp = out;
+            asm.requiredExp = out;
+            asm.accessExp = "";
             return asm;
         }
         else if (name.equals("strCmp")) {
@@ -87,16 +89,19 @@ public class CallExp extends Exp {
         }
         else {
             functionDec.assemble(asm);
+            String access = asm.accessExp;
             int arg = 0;
             String out = "";
             for (Exp e : args)
             {
                 e.assemble(asm);
-                out = out.concat(String.format("\tmov %s, %s\n", asm.lastExp, Regs.getReg(arg)));
+                out = out.concat(asm.requiredExp);
+                out = out.concat(String.format("\tmov %s, %s\n", asm.accessExp, Regs.getReg(arg)));
                 arg++;
             }
             out = out.concat("\tcall " + name + "\n");
-            asm.lastExp = out;
+            asm.requiredExp = out;
+            asm.accessExp = access;
             return asm;
         }
     }

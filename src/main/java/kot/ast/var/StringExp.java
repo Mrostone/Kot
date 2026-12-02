@@ -4,7 +4,6 @@ import kot.assembly.Assembly;
 import kot.ast.Exp;
 import kot.ast.type.StringType;
 import kot.utils.Position;
-import kot.assembly.*;
 
 public class StringExp extends Exp{
     public String value;
@@ -28,6 +27,8 @@ public class StringExp extends Exp{
         value = value.replaceAll("\n", "\\\\n");
         String var = String.format("%s: .asciz \"%s\"\n\t.equ len, . - %s\n", name, value, name);
         asm.stringMap.put(this, var);
+        asm.accessExp = "$" + name;
+        asm.requiredExp = "";
         return asm;
     }
 }

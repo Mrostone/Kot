@@ -21,8 +21,8 @@ public class IntExp extends Exp {
 
     @Override
     public Assembly assemble(Assembly asm) {
-        String ret = String.format("$%d", value);
-        asm.lastExp = ret;
+        asm.requiredExp = "";
+        asm.accessExp = String.format("$%d", value);
         return asm;
     }
 }

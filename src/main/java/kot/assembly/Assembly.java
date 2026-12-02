@@ -6,7 +6,6 @@ import kot.ast.var.*;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.util.HashMap;
-import kot.ast.function.FunctionDec;
 
 public class Assembly {
     Ast ast;
@@ -20,7 +19,8 @@ public class Assembly {
     public int nbFunc;
     public int nbString;
     public int nbIf;
-    public String lastExp;
+    public String requiredExp;
+    public String accessExp;
 
     public Assembly(Ast ast, String file) {
         this.ast = ast;
@@ -31,7 +31,8 @@ public class Assembly {
         this.nbFunc = 0;
         this.nbString = 0;
         this.nbIf = 0;
-        this.lastExp = null;
+        this.requiredExp = null;
+        this.accessExp = null;
     }
 
     public void convert() {

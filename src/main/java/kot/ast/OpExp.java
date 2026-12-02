@@ -3,7 +3,6 @@ package kot.ast;
 import kot.assembly.Assembly;
 import kot.ast.type.IntType;
 import kot.ast.type.Type;
-import kot.ast.var.IntExp;
 import kot.binder.Binder;
 import kot.utils.ErrorHandler;
 import kot.utils.Op;
@@ -63,13 +62,17 @@ public class OpExp extends Exp{
 
     @Override
     public Assembly assemble(Assembly asm) {
+        String out = "";
+
         asm = left.assemble(asm);
-        String leftValue = asm.lastExp;
+        String leftValue = asm.accessExp;
+        out = out.concat(asm.requiredExp);
 
         asm = right.assemble(asm);
-        String rightValue = asm.lastExp;
+        String rightValue = asm.accessExp;
+        out = out.concat(asm.requiredExp);
 
-        String out = "";
+        asm.accessExp = "%r12";
 
         if (op.equals(Op.add)) {
             out = String.format("\tmov %s, %%r12\n\tmov %s, %%rsi\n\tadd %%rsi, %%r12\n", leftValue, rightValue);
@@ -85,9 +88,11 @@ public class OpExp extends Exp{
         }
         else if (op.equals(Op.eq) || op.equals(Op.ge) || op.equals(Op.gt) || op.equals(Op.le) || op.equals(Op.lt) || op.equals(Op.ne)) {
             out = String.format("\tmov %s, %%rdi\n\tmov %s, %%rsi\n\tmov $%d, %%rdx\n", leftValue, rightValue, op.getNum());
+            out = out.concat("\tcall my_if\n");
+            asm.accessExp = "%rax";
         }
 
-        asm.lastExp = out;
+        asm.requiredExp = out;
         return asm;
     }
 }

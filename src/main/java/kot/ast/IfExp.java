@@ -3,7 +3,6 @@ package kot.ast;
 import kot.assembly.Assembly;
 import kot.ast.type.IntType;
 import kot.ast.type.VoidType;
-import kot.ast.var.IntExp;
 import kot.binder.Binder;
 import kot.utils.Position;
 import java.util.ArrayList;
@@ -115,7 +114,7 @@ public class IfExp extends Exp {
         this.nameAssembly = name;
         asm.nbIf++;
         String out = name + ":\n";
-        if (!elifList.isEmpty())
+        if (elifList != null && !elifList.isEmpty())
         {
             elifList.getFirst().assemble(asm);
         }
@@ -126,26 +125,18 @@ public class IfExp extends Exp {
 
         body.assemble(asm);
 
-        if (op instanceof OpExp) {
-            OpExp opExp = (OpExp) op;
-            opExp.assemble(asm);
-            out = out.concat(asm.lastExp);
-            out = out.concat("\tcall my_if\n");
-            out = out.concat("\tcmp $0, %rax\n");
-            out = out.concat("\tjne " + body.nameAssembly + "\n");
-        }
-        else if (op instanceof IntExp) {
-            IntExp intExp = (IntExp) op;
-            intExp.assemble(asm);
-            out = out.concat("\txor %r12, %r12\n");
-            out = out.concat("\tcmp " + asm.lastExp + ", %r12\n");
-            out = out.concat("\tjne " + body.nameAssembly + "\n");
-        }
-        if (elifList.isEmpty() && elseClause == null)
+        op.assemble(asm);
+        out = out.concat(asm.requiredExp);
+        
+        out = out.concat("\txor %r13, %r13\n");
+        out = out.concat("\tcmp " + asm.accessExp + ", %r13\n");
+        out = out.concat("\tjne " + body.nameAssembly + "\n");
+
+        if ((elifList == null || elifList.isEmpty()) && elseClause == null)
         {
             out = out.concat("\tret\n");
         }
-        else if (elifList.isEmpty())
+        else if (elifList == null || elifList.isEmpty())
         {
             out = out.concat("\tcall " + elseClause.nameAssembly + "\n");
         }
@@ -155,8 +146,6 @@ public class IfExp extends Exp {
         }
         out = out.concat("\tret\n");
 
-        // TODO other type of op
-
         asm.funcMap.put(this,out);
 
         String last =  "\tcall " + name + "\n";
@@ -164,7 +153,8 @@ public class IfExp extends Exp {
         last = last.concat("\tcmp $0, %r8\n");
         last = last.concat("\tjne my_return\n");
 
-        asm.lastExp = last;
+        asm.requiredExp = last;
+        asm.accessExp = this.nameAssembly;
         return asm;
     }
 }

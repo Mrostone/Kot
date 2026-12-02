@@ -47,19 +47,19 @@ public class VarExp extends Exp {
 
     @Override
     public Assembly assemble(Assembly asm) {
+        asm.requiredExp = "";
         if (var.init == null)
         {
-            asm.lastExp = var.nameAssembly;
+            asm.accessExp = var.nameAssembly;
             return asm;
         }
         if(this.type == IntType.getInstance())
         {
-            String ret = String.format("%s(%%rip)", name);
-            asm.lastExp = ret;
+            asm.accessExp = String.format("%s(%%rip)", name);
         }
         if(this.type == StringType.getInstance())
         {
-            this.nameAssembly = var.nameAssembly;
+            var.assemble(asm);
         }
         return asm;
     }

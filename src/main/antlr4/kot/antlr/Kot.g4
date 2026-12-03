@@ -108,6 +108,10 @@ exp returns [Exp node]
           Op o = $op.text.equals("*") ? Op.mul : Op.div;
           $node = new OpExp($left.node, o, $right.node, new Position($start.getLine(), $start.getCharPositionInLine())); 
         }
+    | left=exp op='%' right=exp
+        {
+            $node = new OpExp($left.node, Op.mod, $right.node, new Position($start.getLine(), $start.getCharPositionInLine()));
+        }
     | left=exp op=('+' | '-') right=exp 
         { 
           Op o = $op.text.equals("+") ? Op.add : Op.sub;

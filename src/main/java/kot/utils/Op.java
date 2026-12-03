@@ -6,6 +6,7 @@ public enum Op {
     /* "-" */ sub(-2),
     /* "*" */ mul(-3),
     /* "/" */ div(-4),
+    /* "%" */ mod(-5),
 
     // Comparison.
     /* "==" */ eq(0),

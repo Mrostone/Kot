@@ -21,11 +21,11 @@ int main()
 
     if (checkYear(year))
     {
-        print("Leap Year");
+        print("Leap Year\n");
     }
     else
     {
-        print("Not a Leap Year");
+        print("Not a Leap Year\n");
     }
     return 0;
 }

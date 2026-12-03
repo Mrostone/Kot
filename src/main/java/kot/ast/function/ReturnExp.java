@@ -38,6 +38,7 @@ public class ReturnExp extends Exp {
         asm = exp.assemble(asm);
         String ret = asm.requiredExp;
         ret = ret.concat(String.format("\tmov %s, %%rax\n", asm.accessExp));
+        asm.accessExp = "%rax";
         ret = ret.concat("\tmovb $1, return_val\n");
         asm.requiredExp = ret;
         return asm;

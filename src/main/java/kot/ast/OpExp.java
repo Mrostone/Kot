@@ -43,7 +43,7 @@ public class OpExp extends Exp{
         Type l = left.getType();
         Type r = left.getType();
 
-        if (op.equals(Op.add) || op.equals(Op.sub) || op.equals(Op.mul) || op.equals(Op.div)) {
+        if (op.equals(Op.add) || op.equals(Op.sub) || op.equals(Op.mul) || op.equals(Op.div) || op.equals(Op.mod)) {
             if (l != IntType.getInstance()) {
                 ErrorHandler.error(this, 4, "Error left expretion not an int : " + l.getClass());
             }
@@ -75,19 +75,25 @@ public class OpExp extends Exp{
         asm.accessExp = "%r12";
 
         if (op.equals(Op.add)) {
-            out = String.format("\tmov %s, %%r12\n\tmov %s, %%rsi\n\tadd %%rsi, %%r12\n", leftValue, rightValue);
+            out = out.concat(String.format("\tmov %s, %%r12\n\tmov %s, %%rsi\n\tadd %%rsi, %%r12\n", leftValue, rightValue));
         }
         if (op.equals(Op.sub)) {
-            out = String.format("\tmov %s, %%r12\n\tmov %s, %%rsi\n\tsub %%rsi, %%r12\n", leftValue, rightValue);
+            out = out.concat(String.format("\tmov %s, %%r12\n\tmov %s, %%rsi\n\tsub %%rsi, %%r12\n", leftValue, rightValue));
         }
         else if (op.equals(Op.mul)) {
-            out = String.format("\tmov %s, %%r12\n\tmov %s, %%rsi\n\timul %%rsi, %%r12\n", leftValue, rightValue);
+            out = out.concat(String.format("\tmov %s, %%rax\n\tmov %s, %%rsi\n\timul %%rsi\n", leftValue, rightValue));
+            asm.accessExp = "%rax";
         }
         else if (op.equals(Op.div)) {
-            out = String.format("\tmov %s, %%r12\n\tmov %s, %%rsi\n\tidiv %%rsi, %%r12\n", leftValue, rightValue);
+            out = out.concat(String.format("\tmov %s, %%rax\n\tmov %s, %%rsi\n\tidiv %%rsi\n", leftValue, rightValue));
+            asm.accessExp = "%rax";
+        }
+        else if (op.equals(Op.mod)) {
+            out = out.concat(String.format("\tmov %s, %%rax\n\tmov %s, %%rsi\n\tidiv %%rsi\n", leftValue, rightValue));
+            asm.accessExp = "%rdx";
         }
         else if (op.equals(Op.eq) || op.equals(Op.ge) || op.equals(Op.gt) || op.equals(Op.le) || op.equals(Op.lt) || op.equals(Op.ne)) {
-            out = String.format("\tmov %s, %%rdi\n\tmov %s, %%rsi\n\tmov $%d, %%rdx\n", leftValue, rightValue, op.getNum());
+            out = out.concat(String.format("\tmov %s, %%rdi\n\tmov %s, %%rsi\n\tmov $%d, %%rdx\n", leftValue, rightValue, op.getNum()));
             out = out.concat("\tcall my_if\n");
             asm.accessExp = "%rax";
         }
